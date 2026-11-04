@@ -11,7 +11,7 @@ export default function TermsPage() {
         <article className="mt-6 space-y-6 rounded-3xl border border-border bg-white p-6 text-text shadow-[0_16px_40px_-28px_rgba(77,68,128,0.35)] sm:p-8">
           <header className="space-y-2">
             <h1 className="text-3xl font-semibold text-[#27214B]">Terms and Conditions</h1>
-            <p className="text-sm text-textMuted">Effective Date: May 27, 2026</p>
+            <p className="text-sm text-textMuted">Effective Date: November 3, 2026</p>
           </header>
 
           <p>
@@ -54,7 +54,7 @@ export default function TermsPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">5. Quarterly Meno Kits (Future Purchases)</h2>
             <p>
-              When kit subscriptions become available, pricing, billing frequency, shipping, cancellation, and refund policies will be presented at checkout and may be updated from time to time. Product contents may vary based on your symptom profile and availability.
+              When kit subscriptions become available, the price, how often you are billed, shipping, cancellation, and refunds will be shown before you pay. We will not charge you until you confirm an order. If a kit renews automatically, the checkout page will say so, including when you will be charged again and how to cancel before that charge. Product contents may vary based on your symptom profile and availability.
             </p>
           </section>
 
@@ -76,7 +76,9 @@ export default function TermsPage() {
             <h2 className="text-xl font-semibold text-[#27214B]">8. Privacy</h2>
             <p>
               Your use of the Service is also governed by our{" "}
-              <Link to="/privacy" className="text-primary hover:text-primaryDark">Privacy Policy</Link>.
+              <Link to="/privacy" className="text-primary hover:text-primaryDark">Privacy Policy</Link>
+              {" "}and{" "}
+              <Link to="/health-data" className="text-primary hover:text-primaryDark">Consumer Health Data Notice</Link>.
             </p>
           </section>
 

@@ -11,6 +11,7 @@ const footerLinks = [
   { label: "Quiz", to: "/quiz" },
   { label: "Blog", to: "/blog" },
   { label: "Privacy", to: "/privacy" },
+  { label: "Health Data", to: "/health-data" },
   { label: "Terms", to: "/terms" },
 ]
 

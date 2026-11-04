@@ -7,6 +7,7 @@ import BlogPage from "@/pages/BlogPage"
 import BlogPostPage from "@/pages/BlogPostPage"
 import CommunityPage from "@/pages/CommunityPage"
 import HomePage from "@/pages/HomePage"
+import HealthDataPage from "@/pages/HealthDataPage"
 import PrivacyPage from "@/pages/PrivacyPage"
 import QuizPage from "@/pages/QuizPage"
 import ShopPage from "@/pages/ShopPage"
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/health-data" element={<HealthDataPage />} />
           <Route path="/terms" element={<TermsPage />} />
         </Route>
       </Routes>

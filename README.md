@@ -39,7 +39,7 @@ The site writes to three collections (no user login):
 |------------|---------|
 | `waitlist_signups` | Email signups from landing page, modal, quiz completion |
 | `quiz_submissions` | Completed quiz responses |
-| `quiz_progress` | In-progress quiz state (resume by email) |
+| `quiz_progress` | In-progress quiz answers. The site can save them; only admins can read them. The browser keeps a local copy so someone can resume. |
 
 ### Fix "Missing or insufficient permissions"
 

@@ -1,28 +1,20 @@
 rules_version = '2';
-
+// Shared rules for the Meno-Kit app and the coming-soon site.
+// Quiz and waitlist records are not publicly readable.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
 
-    // ===============================================================
-    // Assumed Data Model (coming-soon site — no Firebase Auth)
-    // ===============================================================
-    //
-    // waitlist_signups/{autoId}
-    //   email: string (required)
-    //   source: string (required)
-    //   createdAt: timestamp (required)
-    //
-    // waitlist_welcome_emails/{emailDocId}
-    //   Written only by the sendWaitlistWelcome Cloud Function (Admin SDK).
-    //   Clients cannot read or write this collection.
-    //
-    // quiz_submissions/{autoId}
-    //   email, stage, ageRange, symptoms[], interest, source, createdAt
-    //
-    // quiz_progress/{emailDocId}
-    //   email, stage, ageRange, symptoms[], interest, currentStep,
-    //   progress, isComplete, lastUpdated, completedAt (optional)
-    // ===============================================================
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
 
     function isValidEmail(email) {
       return email is string
@@ -64,16 +56,8 @@ service cloud.firestore {
     function isValidQuizProgress() {
       let data = request.resource.data;
       return data.keys().hasOnly([
-          'email',
-          'stage',
-          'ageRange',
-          'symptoms',
-          'interest',
-          'currentStep',
-          'progress',
-          'isComplete',
-          'lastUpdated',
-          'completedAt',
+          'email', 'stage', 'ageRange', 'symptoms', 'interest',
+          'currentStep', 'progress', 'isComplete', 'lastUpdated', 'completedAt',
         ])
         && isValidEmail(data.email)
         && (!('stage' in data) || (data.stage is string && data.stage.size() <= 80))
@@ -87,26 +71,178 @@ service cloud.firestore {
         && (!('completedAt' in data) || data.completedAt == request.time);
     }
 
-    match /waitlist_signups/{docId} {
+    match /admins/{adminId} {
+      allow read: if isSignedIn() && request.auth.uid == adminId;
+      allow write: if false;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isOwner(userId) || isAdmin();
+
+      match /private/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    match /groups/{groupId} {
+      allow read: if true;
+      allow create, update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() &&
+        (
+          resource.data.userId == request.auth.uid ||
+          isAdmin() ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount', 'commentsCount']) ||
+          (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reportCount', 'removed']) &&
+            request.resource.data.reportCount >= resource.data.get('reportCount', 0) &&
+            (
+              !request.resource.data.diff(resource.data).affectedKeys().hasAny(['removed']) ||
+              request.resource.data.removed == true
+            )
+          ) ||
+          (
+            resource.data.userId == request.auth.uid &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['authorName', 'accountDeleted']) &&
+            request.resource.data.authorName == 'Deleted Account' &&
+            request.resource.data.accountDeleted == true
+          )
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin() ||
+        resource.data.userId == request.auth.uid ||
+        (
+          isSignedIn() &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount']) &&
+          request.resource.data.likesCount >= resource.data.get('likesCount', 0)
+        );
+      allow delete: if isAdmin() || resource.data.userId == request.auth.uid;
+    }
+
+    match /reels/{reelId} {
+      allow read: if resource.data.approved == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /kits/{kitId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /preorders/{preorderId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin();
+    }
+
+    match /savedPosts/{docId} {
+      allow read, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /supportMessages/{messageId} {
+      allow create: if isSignedIn() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.keys().hasAll(['subject', 'message', 'createdAt']);
+      allow read: if isAdmin();
+    }
+
+    match /reports/{reportId} {
+      allow create: if isSignedIn() &&
+        request.resource.data.reportedBy == request.auth.uid &&
+        request.resource.data.keys().hasAll(['postId', 'reason', 'status', 'createdAt']);
+      allow read: if isAdmin() ||
+        (isSignedIn() && resource.data.reportedBy == request.auth.uid);
+      allow update: if isAdmin();
+    }
+
+    match /likes/{likeId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /commentLikes/{likeId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /notifications/{notificationId} {
+      allow read, update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if false;
+    }
+
+    match /moodEntries/{entryId} {
+      allow read: if isSignedIn() &&
+        (resource == null || resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if isAdmin() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+
+    match /circleResources/{resourceId} {
+      allow read: if true;
+      allow create: if isSignedIn() &&
+        request.resource.data.addedByUserId == request.auth.uid;
+      allow update: if isSignedIn() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['upCount', 'downCount']);
+      allow delete: if isAdmin();
+    }
+
+    match /resourceVotes/{voteId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /resourceComments/{commentId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow delete: if isAdmin() || resource.data.userId == request.auth.uid;
+    }
+
+    match /circleNotificationPrefs/{prefId} {
+      allow read: if isSignedIn() &&
+        (resource == null || resource.data.userId == request.auth.uid);
+      allow create, update: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Quiz answers and waitlist emails are not public. Clients may submit them.
+    // Only an admin account can read them. The Cloud Function uses the Admin SDK.
+    match /quiz_progress/{docId} {
+      allow read: if isAdmin();
+      allow create, update: if isValidQuizProgress();
+      allow delete: if false;
+    }
+
+    match /quiz_submissions/{submissionId} {
+      allow create: if isValidQuizSubmission();
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /waitlist_signups/{signupId} {
       allow create: if isValidWaitlistSignup();
-      allow read, update, delete: if false;
+      allow read: if isAdmin();
+      allow update, delete: if false;
     }
 
     match /waitlist_welcome_emails/{docId} {
-      allow read, write: if false;
-    }
-
-    match /quiz_submissions/{docId} {
-      allow create: if isValidQuizSubmission();
-      allow read, update, delete: if false;
-    }
-
-    match /quiz_progress/{docId} {
-      allow get, create, update: if isValidQuizProgress();
-      allow list, delete: if false;
-    }
-
-    match /{document=**} {
       allow read, write: if false;
     }
   }

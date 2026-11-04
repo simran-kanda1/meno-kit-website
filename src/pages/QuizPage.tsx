@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react"
-import { addDoc, collection, doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore"
+import { useMemo, useState } from "react"
+import { addDoc, collection, doc, serverTimestamp, setDoc } from "firebase/firestore"
 import { CheckCircle2, Loader2 } from "lucide-react"
 import { Link } from "react-router-dom"
 
@@ -7,7 +7,7 @@ import { BrandLogo } from "@/components/BrandLogo"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { db } from "@/lib/firebase"
-import { emailToDocId, QUIZ_EMAIL_KEY } from "@/lib/quiz-utils"
+import { emailToDocId, loadQuizDraft, saveQuizDraft } from "@/lib/quiz-utils"
 
 const stages = ["Not sure", "Perimenopause", "Menopause", "Postmenopause"]
 const ageRanges = ["Under 40", "40-45", "46-50", "51-55", "56+"]
@@ -25,7 +25,7 @@ const interestOptions = [
 type StepId = "email" | "stage" | "age" | "symptoms" | "interest"
 
 const steps: { id: StepId; title: string; subtitle?: string }[] = [
-  { id: "email", title: "Let's start with your email", subtitle: "We'll save your progress so you can return anytime." },
+  { id: "email", title: "Let's start with your email", subtitle: "We'll save your progress in this browser so you can come back." },
   { id: "stage", title: "What stage are you in?", subtitle: "Help us understand where you are in your journey." },
   { id: "age", title: "What's your age range?", subtitle: "This helps us personalize recommendations." },
   { id: "symptoms", title: "Which symptoms are you experiencing?", subtitle: "Select all that apply." },
@@ -33,57 +33,37 @@ const steps: { id: StepId; title: string; subtitle?: string }[] = [
 ]
 
 export default function QuizPage() {
-  const [step, setStep] = useState(0)
-  const [email, setEmail] = useState(() => localStorage.getItem(QUIZ_EMAIL_KEY) ?? "")
-  const [stage, setStage] = useState("")
-  const [ageRange, setAgeRange] = useState("")
-  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([])
-  const [interest, setInterest] = useState("")
+  const [step, setStep] = useState(() => {
+    const saved = loadQuizDraft()?.currentStep ?? 0
+    return saved >= 0 && saved < steps.length ? saved : 0
+  })
+  const [email, setEmail] = useState(() => loadQuizDraft()?.email ?? "")
+  const [stage, setStage] = useState(() => loadQuizDraft()?.stage ?? "")
+  const [ageRange, setAgeRange] = useState(() => loadQuizDraft()?.ageRange ?? "")
+  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>(() => loadQuizDraft()?.symptoms ?? [])
+  const [interest, setInterest] = useState(() => loadQuizDraft()?.interest ?? "")
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [resuming, setResuming] = useState(() => !!localStorage.getItem(QUIZ_EMAIL_KEY))
   const [submitted, setSubmitted] = useState(false)
 
   const current = steps[step]
   const progress = ((step + 1) / steps.length) * 100
   const emailValid = useMemo(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()), [email])
 
-  useEffect(() => {
-    const savedEmail = localStorage.getItem(QUIZ_EMAIL_KEY)
-    if (!savedEmail) return
-
-    let active = true
-    const docId = emailToDocId(savedEmail)
-
-    getDoc(doc(db, "quiz_progress", docId))
-      .then((snap) => {
-        if (!active || !snap.exists()) return
-        const data = snap.data()
-        if (data.email) setEmail(data.email as string)
-        if (data.stage) setStage(data.stage as string)
-        if (data.ageRange) setAgeRange(data.ageRange as string)
-        if (data.symptoms) setSelectedSymptoms(data.symptoms as string[])
-        if (data.interest) setInterest(data.interest as string)
-        if (typeof data.currentStep === "number" && data.currentStep >= 0 && data.currentStep < steps.length) {
-          setStep(data.currentStep)
-        }
-      })
-      .catch(console.error)
-      .finally(() => {
-        if (active) setResuming(false)
-      })
-
-    return () => {
-      active = false
-    }
-  }, [])
-
   const saveProgress = async (nextStep: number) => {
     if (!emailValid) return
     setSaving(true)
+    const normalizedEmail = email.trim().toLowerCase()
+    saveQuizDraft({
+      email: normalizedEmail,
+      stage,
+      ageRange,
+      symptoms: selectedSymptoms,
+      interest,
+      currentStep: nextStep,
+    })
     try {
-      const docId = emailToDocId(email)
-      localStorage.setItem(QUIZ_EMAIL_KEY, email.trim().toLowerCase())
+      const docId = emailToDocId(normalizedEmail)
       await setDoc(
         doc(db, "quiz_progress", docId),
         {
@@ -158,6 +138,14 @@ export default function QuizPage() {
         },
         { merge: true },
       )
+      saveQuizDraft({
+        email: normalizedEmail,
+        stage,
+        ageRange,
+        symptoms: selectedSymptoms,
+        interest,
+        currentStep: steps.length - 1,
+      })
       setSubmitted(true)
       window.scrollTo({ top: 0, behavior: "smooth" })
     } catch (error) {
@@ -171,9 +159,6 @@ export default function QuizPage() {
   const handleNext = async () => {
     if (step < steps.length - 1) {
       const nextStep = step + 1
-      if (current.id === "email") {
-        localStorage.setItem(QUIZ_EMAIL_KEY, email.trim().toLowerCase())
-      }
       await saveProgress(nextStep)
       setStep(nextStep)
       window.scrollTo({ top: 0, behavior: "smooth" })
@@ -220,17 +205,16 @@ export default function QuizPage() {
         <p className="mx-auto mt-2 max-w-xl text-sm text-textSoft">
           Five minutes. No commitment. Your progress is saved automatically.
         </p>
+        <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-textMuted">
+          Your answers can include health information. We use them to follow up and, if you later buy a kit, to help shape the box. We do not sell them or share them with advertisers. See our{" "}
+          <Link to="/privacy" className="text-primary hover:text-primaryDark">Privacy Policy</Link>
+          {" "}and{" "}
+          <Link to="/health-data" className="text-primary hover:text-primaryDark">Consumer Health Data Notice</Link>.
+        </p>
       </div>
 
       <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-        {resuming ? (
-          <div className="flex items-center justify-center gap-2 py-20 text-sm text-textMuted">
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Loading your saved progress...
-          </div>
-        ) : (
-          <>
-            <div className="mb-6">
+        <div className="mb-6">
               <div className="mb-2 flex justify-between text-xs text-textMuted">
                 <span>Step {step + 1} of {steps.length}</span>
                 <span className="inline-flex items-center gap-2">
@@ -281,8 +265,6 @@ export default function QuizPage() {
                 </Button>
               </div>
             </div>
-          </>
-        )}
       </div>
     </main>
   )

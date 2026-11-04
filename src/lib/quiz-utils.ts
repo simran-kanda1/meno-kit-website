@@ -3,3 +3,37 @@ export function emailToDocId(email: string) {
 }
 
 export const QUIZ_EMAIL_KEY = "menokit_quiz_email"
+export const QUIZ_DRAFT_KEY = "menokit_quiz_draft"
+
+export type QuizDraft = {
+  email: string
+  stage: string
+  ageRange: string
+  symptoms: string[]
+  interest: string
+  currentStep: number
+}
+
+export function loadQuizDraft(): QuizDraft | null {
+  try {
+    const raw = localStorage.getItem(QUIZ_DRAFT_KEY)
+    if (!raw) return null
+    const data = JSON.parse(raw) as Partial<QuizDraft>
+    if (typeof data.email !== "string") return null
+    return {
+      email: data.email,
+      stage: typeof data.stage === "string" ? data.stage : "",
+      ageRange: typeof data.ageRange === "string" ? data.ageRange : "",
+      symptoms: Array.isArray(data.symptoms) ? data.symptoms.filter((item) => typeof item === "string") : [],
+      interest: typeof data.interest === "string" ? data.interest : "",
+      currentStep: typeof data.currentStep === "number" ? data.currentStep : 0,
+    }
+  } catch {
+    return null
+  }
+}
+
+export function saveQuizDraft(draft: QuizDraft) {
+  localStorage.setItem(QUIZ_EMAIL_KEY, draft.email)
+  localStorage.setItem(QUIZ_DRAFT_KEY, JSON.stringify(draft))
+}
