@@ -1,0 +1,113 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model (coming-soon site — no Firebase Auth)
+    // ===============================================================
+    //
+    // waitlist_signups/{autoId}
+    //   email: string (required)
+    //   source: string (required)
+    //   createdAt: timestamp (required)
+    //
+    // waitlist_welcome_emails/{emailDocId}
+    //   Written only by the sendWaitlistWelcome Cloud Function (Admin SDK).
+    //   Clients cannot read or write this collection.
+    //
+    // quiz_submissions/{autoId}
+    //   email, stage, ageRange, symptoms[], interest, source, createdAt
+    //
+    // quiz_progress/{emailDocId}
+    //   email, stage, ageRange, symptoms[], interest, currentStep,
+    //   progress, isComplete, lastUpdated, completedAt (optional)
+    // ===============================================================
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 254
+        && email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function isValidWaitlistSignup() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['email', 'source', 'createdAt'])
+        && isValidEmail(data.email)
+        && data.source is string
+        && data.source.size() > 0
+        && data.source.size() <= 120
+        && data.createdAt == request.time;
+    }
+
+    function isValidQuizSubmission() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'email', 'stage', 'ageRange', 'symptoms', 'interest', 'source', 'createdAt',
+        ])
+        && isValidEmail(data.email)
+        && data.stage is string
+        && data.stage.size() <= 80
+        && data.ageRange is string
+        && data.ageRange.size() <= 40
+        && data.symptoms is list
+        && data.symptoms.size() > 0
+        && data.symptoms.size() <= 20
+        && data.interest is string
+        && data.interest.size() <= 120
+        && data.source is string
+        && data.source.size() <= 120
+        && data.createdAt == request.time;
+    }
+
+    function isValidQuizProgress() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'email',
+          'stage',
+          'ageRange',
+          'symptoms',
+          'interest',
+          'currentStep',
+          'progress',
+          'isComplete',
+          'lastUpdated',
+          'completedAt',
+        ])
+        && isValidEmail(data.email)
+        && (!('stage' in data) || (data.stage is string && data.stage.size() <= 80))
+        && (!('ageRange' in data) || (data.ageRange is string && data.ageRange.size() <= 40))
+        && (!('symptoms' in data) || (data.symptoms is list && data.symptoms.size() <= 20))
+        && (!('interest' in data) || (data.interest is string && data.interest.size() <= 120))
+        && (!('currentStep' in data) || (data.currentStep is int && data.currentStep >= 0 && data.currentStep <= 10))
+        && (!('progress' in data) || (data.progress is number && data.progress >= 0 && data.progress <= 100))
+        && (!('isComplete' in data) || data.isComplete is bool)
+        && (!('lastUpdated' in data) || data.lastUpdated == request.time)
+        && (!('completedAt' in data) || data.completedAt == request.time);
+    }
+
+    match /waitlist_signups/{docId} {
+      allow create: if isValidWaitlistSignup();
+      allow read, update, delete: if false;
+    }
+
+    match /waitlist_welcome_emails/{docId} {
+      allow read, write: if false;
+    }
+
+    match /quiz_submissions/{docId} {
+      allow create: if isValidQuizSubmission();
+      allow read, update, delete: if false;
+    }
+
+    match /quiz_progress/{docId} {
+      allow get, create, update: if isValidQuizProgress();
+      allow list, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
