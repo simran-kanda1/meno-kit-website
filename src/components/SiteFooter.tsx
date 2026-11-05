@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom"
 
 import { BrandLogo } from "@/components/BrandLogo"
 import { JoinWaitlistButton } from "@/components/JoinWaitlistButton"
-import { BRAND_EMAIL } from "@/lib/brand"
+import { BRAND_EMAIL, LEGAL_CITY_LINE, LEGAL_COUNTRY, LEGAL_NAME, LEGAL_STREET } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 
 const footerLinks = [
@@ -13,6 +13,9 @@ const footerLinks = [
   { label: "Privacy", to: "/privacy" },
   { label: "Health Data", to: "/health-data" },
   { label: "Terms", to: "/terms" },
+  { label: "Cookies", to: "/cookies" },
+  { label: "Refunds", to: "/refunds" },
+  { label: "Delete data", to: "/delete-data" },
 ]
 
 export function SiteFooter() {
@@ -38,6 +41,15 @@ export function SiteFooter() {
           >
             {BRAND_EMAIL}
           </a>
+          <address className="max-w-xs text-sm not-italic leading-relaxed text-textMuted">
+            {LEGAL_NAME}
+            <br />
+            {LEGAL_STREET}
+            <br />
+            {LEGAL_CITY_LINE}
+            <br />
+            {LEGAL_COUNTRY}
+          </address>
         </div>
 
         <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -55,7 +67,7 @@ export function SiteFooter() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-textMuted sm:flex-row sm:px-8">
-          <p>© {new Date().getFullYear()} Meno-Kit. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {LEGAL_NAME}. Meno-Kit is its product.</p>
           <JoinWaitlistButton variant="ghost" className="h-auto p-0 text-xs text-textMuted hover:bg-transparent hover:text-primaryDark">
             Join the waitlist
           </JoinWaitlistButton>

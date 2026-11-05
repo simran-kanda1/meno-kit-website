@@ -3,6 +3,8 @@ const QUIZ_URL = `${SITE_URL}/quiz`;
 const LOGO_URL = `${SITE_URL}/menokit-logo.png`;
 
 const FROM_EMAIL = "hello@meno-kit.com";
+const LEGAL_NAME = "Simvana Digital Agency";
+const LEGAL_ADDRESS = "5292 Forest Hill Drive, Mississauga, ON L5M 5B6, Canada";
 
 type WelcomeCopy = {
   subject: string;
@@ -112,7 +114,13 @@ export function buildWelcomeEmail(source: string): { subject: string; html: stri
               <p style="margin:0 0 6px;font-family:'DM Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#8B8396;">
                 <a href="mailto:${FROM_EMAIL}" style="color:#7B5FA8;text-decoration:none;">${FROM_EMAIL}</a>
               </p>
-              <p style="margin:0;font-family:'DM Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#9A92AD;">You're receiving this because you joined the Meno-Kit waitlist.</p>
+              <p style="margin:0 0 6px;font-family:'DM Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#9A92AD;">You're receiving this because you joined the Meno-Kit waitlist.</p>
+              <p style="margin:0 0 6px;font-family:'DM Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#9A92AD;">${LEGAL_NAME}<br />${LEGAL_ADDRESS}</p>
+              <p style="margin:0;font-family:'DM Sans','Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#9A92AD;">
+                <a href="mailto:${FROM_EMAIL}?subject=Unsubscribe%20from%20the%20Meno-Kit%20waitlist" style="color:#7B5FA8;text-decoration:underline;">Unsubscribe</a>
+                &nbsp;·&nbsp;
+                <a href="${SITE_URL}/privacy" style="color:#7B5FA8;text-decoration:underline;">Privacy Policy</a>
+              </p>
             </td>
           </tr>
         </table>

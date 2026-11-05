@@ -26,10 +26,10 @@ const features = [
 ]
 
 const circles = [
-  { name: "Sleep Support", members: "12.4K", topic: "Sleep issues", icon: Moon },
-  { name: "Hot Flash Help", members: "9.8K", topic: "Hot flashes", icon: MessageCircle },
-  { name: "Mood & Anxiety", members: "7.2K", topic: "Mood", icon: Users },
-  { name: "Brain Fog", members: "6.1K", topic: "Cognition", icon: MessageCircle },
+  { name: "Sleep Support", members: "Coming soon", topic: "Sleep issues", icon: Moon },
+  { name: "Hot Flash Help", members: "Coming soon", topic: "Hot flashes", icon: MessageCircle },
+  { name: "Mood & Anxiety", members: "Coming soon", topic: "Mood", icon: Users },
+  { name: "Brain Fog", members: "Coming soon", topic: "Cognition", icon: MessageCircle },
 ]
 
 const previewPosts = [
@@ -123,7 +123,7 @@ export default function CommunityPage() {
                 </div>
                 <div>
                   <h3 className="font-display text-xl text-primaryDark">{circle.name}</h3>
-                  <p className="text-sm text-textMuted">{circle.members} waiting</p>
+                  <p className="text-sm text-textMuted">{circle.members}</p>
                 </div>
               </div>
               <p className="mt-3 text-sm text-textSoft">{circle.topic}</p>

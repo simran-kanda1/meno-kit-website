@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom"
 
+import { BRAND_EMAIL, LEGAL_ADDRESS, LEGAL_NAME } from "@/lib/brand"
+
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-background">
@@ -11,20 +13,22 @@ export default function PrivacyPage() {
         <article className="mt-6 space-y-6 rounded-3xl border border-border bg-white p-6 text-text shadow-[0_16px_40px_-28px_rgba(77,68,128,0.35)] sm:p-8">
           <header className="space-y-2">
             <h1 className="text-3xl font-semibold text-[#27214B]">Privacy Policy for Meno-Kit</h1>
-            <p className="text-sm text-textMuted">Effective Date: November 3, 2026</p>
+            <p className="text-sm text-textMuted">Effective Date: November 4, 2026</p>
           </header>
 
           <p>
-            Meno-Kit ("we," "our," or "us") respects your privacy. This policy explains how we collect, use, and share information when you use the Meno-Kit website, waitlist, symptom quiz, emails, community app, and, when they launch, quarterly kits (together, the "Service").
+            Meno-Kit ("we," "our," or "us") respects your privacy. Meno-Kit is operated by {LEGAL_NAME}, a business in Mississauga, Ontario, Canada. This policy explains how we collect, use, and share information when you use the Meno-Kit website, waitlist, symptom quiz, emails, community app, and, when they launch, quarterly kits (together, the "Service").
           </p>
           <p>
-            Meno-Kit is a community and product company. We are not a hospital, clinic, or health insurer, and this is not a HIPAA notice. The Service does not diagnose, treat, or replace care from your own clinician. Health-related details you share are also covered by our separate{" "}
+            We handle personal information under Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). We are a community and product business. We are not a hospital, clinic, or health insurer, we are not a health information custodian under Ontario's Personal Health Information Protection Act, and this is not a HIPAA notice. The Service does not diagnose, treat, or replace care from your own clinician. Health-related details you share are also covered by our separate{" "}
             <Link to="/health-data" className="text-primary hover:text-primaryDark">Consumer Health Data Notice</Link>.
           </p>
 
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">1. Information we collect</h2>
-            <p>We collect what you give us, plus a small amount of technical information needed to run the Service.</p>
+            <p>
+              Yes. If you use the website or the app, we collect personal information. We collect what you give us, plus a small amount of technical information needed to run the Service. We do not use that information to train artificial intelligence models, and the Service does not run an AI feature on your data.
+            </p>
             <h3 className="font-semibold">A. Waitlist and email</h3>
             <ul className="list-disc space-y-1 pl-5">
               <li>Email address</li>
@@ -43,17 +47,29 @@ export default function PrivacyPage() {
               <li>Whether you are interested in the kits, the app, both, or are just curious</li>
             </ul>
             <p>
-              We save quiz progress in your browser (local storage) and in our database so you can come back and finish. We do not ask for your full date of birth, medical records, or insurance information.
+              We save quiz progress in your browser (local storage) and in our database so you can come back and finish. The website quiz asks for an age range. It does not ask for a full date of birth, medical records, or insurance information.
             </p>
             <h3 className="font-semibold">C. Community app</h3>
-            <p>If you use the community app, we collect the information that makes those features work:</p>
+            <p>If you create an app account, we collect:</p>
             <ul className="list-disc space-y-1 pl-5">
-              <li>Account details you provide, such as name, email, and username</li>
-              <li>Posts, comments, likes, saves, and reports</li>
+              <li>The name you enter. In circles you can appear under that name, your first name, or as anonymous.</li>
+              <li>Email address</li>
+              <li>A password, which Firebase Authentication uses to sign you in. We do not keep a copy of your password that we can read.</li>
+              <li>Country</li>
+              <li>Date of birth, so we can confirm the account is for an adult and include your age on a symptom summary you create</li>
+              <li>Menopause stage and the symptoms you select</li>
+              <li>Circles you join</li>
+              <li>Posts you write, including text, photos, and links, plus replies, likes, saves, and reports</li>
+              <li>Daily check-ins: how you felt, how you slept, your energy, symptoms that day, bleeding or spotting if you log it, and any note you add</li>
+              <li>Medications and supplements you choose to list</li>
+              <li>A kit waitlist signup, if you join it from the app</li>
               <li>Notification settings and the push token needed to deliver notifications you turn on</li>
             </ul>
             <p>
-              A post you mark anonymous is shown to other members without your name. We still keep it linked to your account on our side so we can moderate abuse and honor a deletion request.
+              A post you mark anonymous is shown to other members without your name. We still keep it linked to your account so we can moderate abuse and honor a deletion request.
+            </p>
+            <p>
+              Your email, date of birth, country, check-ins, and medication list are not readable by other members. Check-ins and your medication list stay with your account. They are not posted to circles. You can create a symptom summary on your phone from your check-ins, profile, and medication list, then share that file yourself, for example with a clinician. We do not send that report to a doctor for you.
             </p>
             <h3 className="font-semibold">D. Kits, when you can buy them</h3>
             <p>
@@ -74,12 +90,15 @@ export default function PrivacyPage() {
             <ul className="list-disc space-y-1 pl-5">
               <li>Send the welcome email you asked for by joining the waitlist, and follow up about setting up a box</li>
               <li>Remember your quiz and use your answers to understand what you need</li>
+              <li>Create your account, sign you in, and confirm the account is for an adult</li>
+              <li>Show your posts in the circles you join, using the name setting you choose</li>
+              <li>Save daily check-ins and let you make a symptom summary you can share yourself</li>
               <li>If you later buy a kit, use your symptom profile to help choose what goes in it</li>
               <li>Run community features, notifications you opt into, and moderation</li>
               <li>Protect the Service, prevent abuse, and meet legal duties</li>
             </ul>
             <p>
-              We do not use your symptoms, stage, age range, or quiz answers to target ads on other websites or apps.
+              We do not use your symptoms, stage, date of birth, check-ins, or quiz answers to target ads on other websites or apps.
             </p>
           </section>
 
@@ -87,12 +106,14 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-semibold text-[#27214B]">3. Who we share information with</h2>
             <p>We do not sell your personal information. We share it only with:</p>
             <ul className="list-disc space-y-1 pl-5">
-              <li>Google Firebase, which stores waitlist, quiz, and app data</li>
+              <li>Google Firebase, which stores waitlist, quiz, and app data, and which handles app sign-in. Passwords are hashed by Firebase Authentication. We do not keep a readable copy.</li>
+              <li>Google Fonts, which serves the typefaces on the website and can receive your IP address when a page loads. It does not receive your quiz answers or email.</li>
               <li>Microsoft, which sends email from hello@meno-kit.com</li>
               <li>Render, which hosts the website</li>
               <li>Expo, which delivers app push notifications if you turn them on</li>
               <li>A payment processor and shipping carrier, only once kits are for sale, and only as needed to take payment and deliver an order</li>
-              <li>Other members, who can see community posts you choose to publish, not your quiz answers</li>
+              <li>Other members, who can see the posts, photos, links, and replies you publish. Your password, check-ins, and medication list are not part of those posts, and quiz answers are not shown to other members.</li>
+              <li>Whoever you choose if you share a post or a symptom summary from your phone. That share goes to the app or person you pick.</li>
               <li>Authorities or advisors when the law requires it, or when we need to protect someone from harm</li>
               <li>A buyer of Meno-Kit, if the company is sold, under the same privacy promises</li>
             </ul>
@@ -101,7 +122,7 @@ export default function PrivacyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">4. Health information</h2>
             <p>
-              Stage, age range, symptoms, and health details you write in the community or in email are consumer health data. How we collect, use, and share that information, and how to access or delete it, is in the{" "}
+              Stage, symptoms, date of birth, daily check-ins, medications you list, and health details you write in the community or in email are consumer health data. How we collect, use, and share that information, and how to access or delete it, is in the{" "}
               <Link to="/health-data" className="text-primary hover:text-primaryDark">Consumer Health Data Notice</Link>.
             </p>
           </section>
@@ -109,10 +130,11 @@ export default function PrivacyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">5. How long we keep it</h2>
             <p>
-              We keep waitlist and quiz information until you ask us to delete it, or until we no longer need it to launch and provide the Service you signed up for. We then delete it or strip the details that identify you.
+              We keep waitlist, quiz, account, check-in, and medication information until you ask us to delete it, or until we no longer need it to provide the Service. We then delete it or strip the details that identify you. A symptom summary you share lives wherever you sent it.
             </p>
             <p>
-              If you delete an app account, we delete the profile tied to that account. Posts that other people replied to may stay up so the conversation still makes sense, with the author shown as a deleted account. Copies in backups are removed on our normal backup cycle.
+              If you delete an app account, we delete the profile, check-ins, medication list, and photos you uploaded. Posts that other people replied to may stay up so the conversation still makes sense, with the author shown as a deleted account and the photo removed. Copies in backups are removed on our normal backup cycle. You can start a request from the{" "}
+              <Link to="/delete-data" className="text-primary hover:text-primaryDark">deletion page</Link>.
             </p>
           </section>
 
@@ -122,22 +144,25 @@ export default function PrivacyPage() {
             <ul className="list-disc space-y-1 pl-5">
               <li>Access the personal information we have about you</li>
               <li>Correct it</li>
-              <li>Delete it, including quiz and waitlist records</li>
+              <li>Delete it, including quiz, waitlist, check-in, and account records</li>
               <li>Stop waitlist emails</li>
               <li>Appeal a decision about a privacy request</li>
             </ul>
             <p>
-              We will respond within 45 days. We may ask you to confirm the request comes from you. You can also use an authorized agent where your state allows it. We will not charge you a different price for using these rights.
+              We will respond within 30 days. We may ask you to confirm the request comes from you. You can withdraw consent for further use, subject to legal limits and what we need to finish a request you already made. You can also use an authorized agent where your local law allows it. We will not charge you a different price for using these rights.
             </p>
             <p>
-              Depending on where you live, including California, you may also have the right to know what we collect and to opt out of sale or sharing. We do not sell personal information, and we do not share it for cross-context advertising.
+              If you are in Canada and you are not satisfied with our response, you can contact the Office of the Privacy Commissioner of Canada. If you are in Quebec, you can also contact the Commission d'accès à l'information du Québec.
+            </p>
+            <p>
+              If you live in the United States, including California, you may also have the right to know what we collect and to opt out of sale or sharing. We do not sell personal information, and we do not share it for cross-context advertising.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">7. Email</h2>
             <p>
-              Joining the waitlist is a request for us to email you. The first message confirms you are on the list and tells you how we will follow up. You can unsubscribe by replying or by emailing hello@meno-kit.com. We will not send you unrelated marketing without a way to opt out.
+              Joining the waitlist is your consent for us to email you, including under Canada's Anti-Spam Legislation. Each commercial email identifies {LEGAL_NAME}, includes our mailing address, and includes an unsubscribe link. The first message confirms you are on the list and tells you how we will follow up. You can also reply or email {BRAND_EMAIL}. We honor unsubscribe requests within 10 business days. We will not send you unrelated marketing without a way to opt out.
             </p>
           </section>
 
@@ -151,14 +176,14 @@ export default function PrivacyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">9. Security</h2>
             <p>
-              Waitlist and quiz records are stored in Firebase with rules that block public reads. No online service is perfectly secure, and we cannot promise that unauthorized access will never happen.
+              Waitlist and quiz records are not publicly readable. App profiles, check-ins, and medication lists are readable by that member and by an admin, not by other members. Photos you attach to a published post are visible with that post. No online service is perfectly secure, and we cannot promise that unauthorized access will never happen.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">10. Where information is processed</h2>
             <p>
-              We and our providers, including Google and Microsoft, may process information in the United States and in other countries where those providers operate.
+              {LEGAL_NAME} is in Canada. Google and Microsoft may process information in the United States and in other countries where they operate, so that they can store the Service and send email. They do that for us. We remain responsible for that information under PIPEDA.
             </p>
           </section>
 
@@ -171,7 +196,12 @@ export default function PrivacyPage() {
 
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">12. Contact</h2>
-            <p>Privacy questions and requests: hello@meno-kit.com</p>
+            <p>Privacy questions and requests: {BRAND_EMAIL}</p>
+            <p>
+              {LEGAL_NAME}
+              <br />
+              {LEGAL_ADDRESS}
+            </p>
             <p>Website: https://meno-kit.com</p>
           </section>
         </article>

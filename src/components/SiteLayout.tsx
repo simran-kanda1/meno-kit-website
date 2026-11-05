@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom"
 
+import { CookieNotice } from "@/components/CookieNotice"
 import { MobileWaitlistBar } from "@/components/MobileWaitlistBar"
 import { SiteFooter } from "@/components/SiteFooter"
 import { SiteNav } from "@/components/SiteNav"
@@ -18,6 +19,7 @@ export default function SiteLayout() {
           <Outlet />
         </div>
         <SiteFooter />
+        <CookieNotice />
         <MobileWaitlistBar />
       </div>
     </WaitlistProvider>

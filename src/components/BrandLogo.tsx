@@ -42,7 +42,7 @@ export function BrandLogo({
             "font-display text-base font-semibold uppercase leading-none tracking-[0.14em] transition-colors duration-200 sm:text-lg sm:tracking-[0.18em]",
             variant === "light"
               ? "text-white group-hover:text-white/85"
-              : "text-lavenderDeep group-hover:text-primary",
+              : "text-primary group-hover:text-primaryDark",
             wordmarkClassName,
           )}
         >

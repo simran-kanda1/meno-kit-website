@@ -33,7 +33,7 @@ const pillars = [
   },
   {
     title: "Relief",
-    description: "Discover what actually helps — from sleep to hot flashes to brain fog.",
+    description: "A place to talk through sleep, hot flashes, brain fog, and what other women have tried.",
     icon: HeartHandshake,
   },
   {
@@ -67,13 +67,13 @@ const howItWorksSteps = [
 ]
 
 const kitStats = [
-  { value: "4×", label: "Delivered yearly" },
-  { value: "100%", label: "Symptom-based curation" },
+  { value: "Quarterly", label: "Once orders open" },
+  { value: "Your symptoms", label: "Used to shape the box" },
 ]
 
 const communityStats = [
-  { value: "12K+", label: "Women on the waitlist" },
-  { value: "24/7", label: "Support circles launching" },
+  { value: "Circles", label: "Launching with the app" },
+  { value: "Anonymous", label: "Post without your name" },
 ]
 
 export default function HomePage() {
@@ -126,7 +126,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal mode="mount" delay={200}>
               <p className="text-body-lg mt-6 max-w-lg">
-                A stigma-free community for peri and post menopause, plus quarterly boxes curated around your symptoms, real conversations and products that actually help.
+                A stigma-free community for peri and post menopause, plus quarterly boxes shaped around your symptoms.
               </p>
             </Reveal>
             <Reveal mode="mount" delay={300}>
@@ -191,9 +191,9 @@ export default function HomePage() {
             <SplitSectionCopy
               label="The kit"
               title="Curated for your journey."
-              description="Every quarter, tell us your symptoms and what you're going through. We'll send a box of feel-good treats and practical products picked for you — supplements, relief tools, and guidance."
+              description="Every quarter, tell us your symptoms and what you're going through. When orders open, the box is picked around that."
               stats={kitStats}
-              tags="Supplements · Relief tools · Expert guidance"
+              tags="Supplements · Relief tools · Guidance"
               linkTo="/shop"
               linkLabel="Preview the kits"
             />
@@ -260,10 +260,10 @@ export default function HomePage() {
       <PageSection tone="white">
         <Reveal>
           <div className="text-center">
-            <SectionLabel>Expert insights</SectionLabel>
-            <h2 className="text-section-title mt-5">Evidence-based guidance.</h2>
+            <SectionLabel>From the journal</SectionLabel>
+            <h2 className="text-section-title mt-5">Articles, when they are ready.</h2>
             <p className="text-body-lg mx-auto mt-5 max-w-xl">
-              Credentialed experts are preparing our first articles. Join the waitlist to read them when we launch.
+              Our first articles are not published yet. Join the waitlist and we will tell you when they go live.
             </p>
           </div>
         </Reveal>

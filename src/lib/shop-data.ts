@@ -12,28 +12,28 @@ export const curatedBoxes: ShopBox[] = [
     name: "Calm & Balance",
     tagline: "For steadier days",
     description:
-      "A curated box focused on easing stress, mood swings, and the emotional ups and downs of menopause.",
+      "A planned box around stress, mood swings, and the emotional ups and downs of menopause. Not for sale yet.",
   },
   {
     id: "hotflash",
     name: "Hot Flash Relief",
     tagline: "For cooler comfort",
     description:
-      "Targeted relief for hot flashes, night sweats, and the discomfort that can follow you through the day.",
+      "A planned box around hot flashes, night sweats, and the discomfort that can follow you through the day. Not for sale yet.",
   },
   {
     id: "sleep",
     name: "Sleep Support",
     tagline: "For better rest",
     description:
-      "Tools and treats selected to support deeper, more restorative sleep during hormonal transition.",
+      "A planned box around sleep during the hormonal transition. Not for sale yet.",
   },
   {
     id: "gut",
     name: "Digestive Wellness",
     tagline: "For everyday comfort",
     description:
-      "A gentle approach to digestive changes — bloating, sensitivity, and the shifts that often go unspoken.",
+      "A planned box around digestive changes such as bloating and sensitivity. Not for sale yet.",
   },
 ]
 

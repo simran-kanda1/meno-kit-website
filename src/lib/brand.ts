@@ -1,4 +1,9 @@
 export const BRAND_LOGO_SRC = "/menokit-logo.png"
 export const BRAND_NAME = "Meno-Kit"
 export const BRAND_EMAIL = "hello@meno-kit.com"
+export const LEGAL_NAME = "Simvana Digital Agency"
+export const LEGAL_STREET = "5292 Forest Hill Drive"
+export const LEGAL_CITY_LINE = "Mississauga, ON L5M 5B6"
+export const LEGAL_COUNTRY = "Canada"
+export const LEGAL_ADDRESS = `${LEGAL_STREET}, ${LEGAL_CITY_LINE}, ${LEGAL_COUNTRY}`
 export const SPLASH_SESSION_KEY = "menokit-splash-seen"

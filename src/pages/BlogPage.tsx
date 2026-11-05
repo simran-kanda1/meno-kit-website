@@ -16,12 +16,12 @@ export default function BlogPage() {
       <PageSection tone="mesh" innerClassName="!py-20 lg:!py-28">
         <Reveal mode="mount">
           <div className="mx-auto max-w-3xl text-center">
-            <SectionLabel>Expert blog</SectionLabel>
+            <SectionLabel>The blog</SectionLabel>
             <h1 className="text-section-title mt-5">
-              Evidence-based guidance from our contributors
+              A blog for invited contributors
             </h1>
             <p className="text-body-lg mx-auto mt-6 max-w-2xl">
-              Articles are written and reviewed by qualified professionals in menopause care, women's health, nutrition, and related fields. This is not open submission — contributors are invited by our editorial team.
+              No articles are published yet. When the blog opens, it is meant for invited contributors in menopause care, women's health, nutrition, and related fields, reviewed before anything goes live.
             </p>
           </div>
         </Reveal>
@@ -39,7 +39,7 @@ export default function BlogPage() {
             <SectionLabel>On the horizon</SectionLabel>
             <h2 className="text-section-title mt-5">Topics we're preparing</h2>
             <p className="text-body-lg mx-auto mt-5 max-w-xl">
-              Our first articles are in development with credentialed experts. Here's a preview of what's coming.
+              These are topics we want to cover. The articles themselves are not written yet.
             </p>
           </div>
         </Reveal>
@@ -60,9 +60,9 @@ export default function BlogPage() {
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <div className="border-t-2 border-border pt-10">
-              <h2 className="font-display text-3xl text-primaryDark">Who we feature</h2>
+              <h2 className="font-display text-3xl text-primaryDark">Who we want to invite</h2>
               <p className="text-body-lg mt-4">
-                Our blog is reserved for credentialed experts whose work supports women through perimenopause and post menopause.
+                When the blog opens, we want contributors whose work supports women through perimenopause and post menopause. No one is published yet.
               </p>
               <ul className="mt-8 space-y-4">
                 {expertContributorTypes.map((type) => (

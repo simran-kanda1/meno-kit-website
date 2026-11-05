@@ -14,11 +14,11 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "expert-insights-coming-soon",
-    title: "Our first expert article is on the way",
+    title: "Our first article is not ready yet",
     excerpt:
-      "Credentialed menopause specialists, dietitians, and researchers are preparing evidence-based guidance for the Meno-Kit community. Be the first to read it when we launch.",
-    author: "Meno-Kit Editorial",
-    authorDetail: "Expert contributor program",
+      "Nothing is published yet. When an article is ready, we will say who wrote it and what it covers.",
+    author: "Meno-Kit",
+    authorDetail: "Coming soon",
     date: "Coming soon",
     readTime: "—",
     category: "Launching soon",

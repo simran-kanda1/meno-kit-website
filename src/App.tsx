@@ -6,10 +6,13 @@ import SiteLayout from "@/components/SiteLayout"
 import BlogPage from "@/pages/BlogPage"
 import BlogPostPage from "@/pages/BlogPostPage"
 import CommunityPage from "@/pages/CommunityPage"
+import CookiePage from "@/pages/CookiePage"
+import DeleteDataPage from "@/pages/DeleteDataPage"
 import HomePage from "@/pages/HomePage"
 import HealthDataPage from "@/pages/HealthDataPage"
 import PrivacyPage from "@/pages/PrivacyPage"
 import QuizPage from "@/pages/QuizPage"
+import RefundPage from "@/pages/RefundPage"
 import ShopPage from "@/pages/ShopPage"
 import TermsPage from "@/pages/TermsPage"
 
@@ -28,6 +31,9 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/health-data" element={<HealthDataPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/cookies" element={<CookiePage />} />
+          <Route path="/refunds" element={<RefundPage />} />
+          <Route path="/delete-data" element={<DeleteDataPage />} />
         </Route>
       </Routes>
     </SplashGate>

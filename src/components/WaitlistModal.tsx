@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react"
+import { Link } from "react-router-dom"
 import { CheckCircle2, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -117,16 +118,10 @@ export function WaitlistModal({ open, onOpenChange, source = "waitlist-modal" }:
             <Button type="submit" disabled={loading} className="h-11 w-full">
               {loading ? "Saving..." : "Join the Waitlist"}
             </Button>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-textMuted">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
-                No spam ever
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
-                Early access
-              </span>
-            </div>
+            <p className="text-xs leading-relaxed text-textSoft">
+              By joining, you agree we can email you about Meno-Kit. You can unsubscribe in any email.{" "}
+              <Link to="/privacy" className="font-medium text-primary hover:text-primaryDark">Privacy Policy</Link>
+            </p>
             {message && (
               <p className={status === "error" ? "text-sm text-error" : "text-sm text-textSoft"}>{message}</p>
             )}

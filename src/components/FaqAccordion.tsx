@@ -22,7 +22,7 @@ const faqItems = [
   {
     question: "Who writes the blog?",
     answer:
-      "Our expert blog features credentialed contributors — menopause specialists, clinicians, dietitians, and women's health researchers. Contributors are invited and reviewed by our editorial team.",
+      "The blog is not live yet. When it launches, articles are meant to come from invited contributors, such as clinicians and researchers, and to be reviewed before they are published. No articles are up today.",
   },
   {
     question: "Is my information kept private?",
@@ -45,7 +45,7 @@ export function FaqAccordion() {
           >
             <button
               type="button"
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-primaryLight/30"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-primaryLight/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primaryDark/30"
               onClick={() => setOpenIndex(isOpen ? null : index)}
               aria-expanded={isOpen}
             >
