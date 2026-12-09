@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         <article className="mt-6 space-y-6 rounded-3xl border border-border bg-white p-6 text-text shadow-[0_16px_40px_-28px_rgba(77,68,128,0.35)] sm:p-8">
           <header className="space-y-2">
             <h1 className="text-3xl font-semibold text-[#27214B]">Privacy Policy for Meno-Kit</h1>
-            <p className="text-sm text-textMuted">Effective Date: November 4, 2026</p>
+            <p className="text-sm text-textMuted">Effective Date: December 9, 2026</p>
           </header>
 
           <p>
@@ -78,6 +78,7 @@ export default function PrivacyPage() {
             <h3 className="font-semibold">E. Technical information</h3>
             <ul className="list-disc space-y-1 pl-5">
               <li>Basic logs from our website host, such as browser type and the page requested, used to keep the site running</li>
+              <li>Google Analytics records of pages viewed, browser, and approximate location derived from IP, so we can see how the site is used. It does not receive quiz answers or email.</li>
               <li>The quiz email stored locally in your browser until you clear it</li>
             </ul>
             <p>
@@ -108,6 +109,7 @@ export default function PrivacyPage() {
             <ul className="list-disc space-y-1 pl-5">
               <li>Google Firebase, which stores waitlist, quiz, and app data, and which handles app sign-in. Passwords are hashed by Firebase Authentication. We do not keep a readable copy.</li>
               <li>Google Fonts, which serves the typefaces on the website and can receive your IP address when a page loads. It does not receive your quiz answers or email.</li>
+              <li>Google Analytics and Google Tag Manager, which measure website visits. They do not receive quiz answers or email.</li>
               <li>Microsoft, which sends email from hello@meno-kit.com</li>
               <li>Render, which hosts the website</li>
               <li>Expo, which delivers app push notifications if you turn them on</li>

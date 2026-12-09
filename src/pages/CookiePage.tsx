@@ -11,7 +11,7 @@ export default function CookiePage() {
         <article className="mt-6 space-y-6 rounded-3xl border border-border bg-white p-6 text-text shadow-[0_16px_40px_-28px_rgba(77,68,128,0.35)] sm:p-8">
           <header className="space-y-2">
             <h1 className="text-3xl font-semibold text-[#27214B]">Cookie Policy</h1>
-            <p className="text-sm text-textMuted">Effective Date: November 4, 2026</p>
+            <p className="text-sm text-textMuted">Effective Date: December 9, 2026</p>
           </header>
 
           <p>
@@ -24,9 +24,12 @@ export default function CookiePage() {
             <ul className="list-disc space-y-1 pl-5">
               <li>Quiz progress and the email you type on the quiz, saved in this browser so you can leave and come back on the same device.</li>
               <li>A note that you dismissed the cookie notice, so we do not show it again on this browser.</li>
+              <li>
+                Google Analytics and Google Tag Manager, which set cookies such as <span className="font-medium">_ga</span> so we can count visits and see which pages are opened. Google can receive your IP address, browser, and the page address. We do not send quiz answers or your email to Google Analytics.
+              </li>
             </ul>
             <p>
-              We do not use advertising cookies, analytics cookies, or tracking pixels. There is no optional cookie to accept or reject, because we do not load those tools.
+              We do not use advertising cookies. The analytics cookies load with the site, so there is no separate accept or reject control.
             </p>
           </section>
 

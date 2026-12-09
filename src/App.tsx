@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom"
 
+import { AnalyticsPageViews } from "@/components/AnalyticsPageViews"
 import { SplashGate } from "@/components/SplashGate"
 import { ScrollToTop } from "@/components/ScrollToTop"
 import SiteLayout from "@/components/SiteLayout"
@@ -20,6 +21,7 @@ export default function App() {
   return (
     <SplashGate>
       <ScrollToTop />
+      <AnalyticsPageViews />
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />

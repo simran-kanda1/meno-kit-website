@@ -26,7 +26,7 @@ export function CookieNotice() {
     >
       <div className="rounded-2xl border border-border bg-surface p-4 shadow-[0_16px_40px_-24px_rgba(42,34,56,0.45)]">
         <p className="text-sm leading-relaxed text-textSoft">
-          We don't use advertising or analytics cookies. This browser can save your quiz progress so you can finish it later.{" "}
+          We use Google Analytics to see which pages people visit. This browser can also save your quiz progress so you can finish it later.{" "}
           <Link to="/cookies" className="font-medium text-primary hover:text-primaryDark">
             Cookie policy
           </Link>
