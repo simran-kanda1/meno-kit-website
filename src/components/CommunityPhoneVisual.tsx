@@ -73,7 +73,7 @@ export function CommunityPhoneVisual({ className }: CommunityPhoneVisualProps) {
       ref={ref}
       className={cn(
         splitVisualOuterClass,
-        "max-w-[15rem] sm:max-w-xs md:max-w-md",
+        "max-w-[17rem] sm:max-w-xs md:max-w-md",
         className,
       )}
     >
@@ -92,8 +92,8 @@ export function CommunityPhoneVisual({ className }: CommunityPhoneVisualProps) {
         >
           <img
             src="/community-app-phone.png"
-            alt="Meno-Kit community app showing circles feed, topic recommendations, and anonymous posts"
-            className="h-[112%] w-auto max-w-none object-contain object-[center_40%] drop-shadow-[0_28px_44px_-18px_rgba(42,34,56,0.38)] lg:h-[142%]"
+            alt="Meno-Kit app home screen with a daily check-in, recommended circles, and a community post"
+            className="h-full w-auto max-w-none object-contain drop-shadow-[0_28px_44px_-18px_rgba(42,34,56,0.38)] lg:h-[130%]"
           />
         </div>
       </div>
