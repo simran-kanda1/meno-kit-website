@@ -5,6 +5,7 @@ import { CheckCircle2, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { BrandLogo } from "@/components/BrandLogo"
 import { Input } from "@/components/ui/input"
+import { parseWaitlistContact } from "@/lib/contact"
 import { submitWaitlistSignup } from "@/lib/waitlist-signup"
 
 type WaitlistModalProps = {
@@ -14,12 +15,12 @@ type WaitlistModalProps = {
 }
 
 export function WaitlistModal({ open, onOpenChange, source = "waitlist-modal" }: WaitlistModalProps) {
-  const [email, setEmail] = useState("")
+  const [contact, setContact] = useState("")
   const [loading, setLoading] = useState(false)
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
   const [message, setMessage] = useState("")
 
-  const emailValid = useMemo(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()), [email])
+  const contactValid = useMemo(() => parseWaitlistContact(contact) !== null, [contact])
 
   useEffect(() => {
     if (!open) return
@@ -36,19 +37,20 @@ export function WaitlistModal({ open, onOpenChange, source = "waitlist-modal" }:
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!emailValid) {
+    const parsed = parseWaitlistContact(contact)
+    if (!contactValid || !parsed) {
       setStatus("error")
-      setMessage("Please enter a valid email address.")
+      setMessage("Please enter a valid phone number or email.")
       return
     }
     setLoading(true)
     setStatus("idle")
     setMessage("")
     try {
-      await submitWaitlistSignup(email, source)
+      await submitWaitlistSignup(parsed, source)
       setStatus("success")
       setMessage("You're in. We will keep you updated as we launch Meno-Kit.")
-      setEmail("")
+      setContact("")
     } catch (error) {
       setStatus("error")
       setMessage("Could not save your signup right now. Please try again.")
@@ -107,11 +109,13 @@ export function WaitlistModal({ open, onOpenChange, source = "waitlist-modal" }:
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-3">
             <Input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="email"
+              type="text"
+              inputMode="text"
+              placeholder="Phone number or email"
+              aria-label="Phone number or email"
+              value={contact}
+              onChange={(e) => setContact(e.target.value)}
+              autoComplete="off"
               required
               className="h-11"
             />
@@ -119,7 +123,7 @@ export function WaitlistModal({ open, onOpenChange, source = "waitlist-modal" }:
               {loading ? "Saving..." : "Join the Waitlist"}
             </Button>
             <p className="text-xs leading-relaxed text-textSoft">
-              By joining, you agree we can email you about Meno-Kit. You can unsubscribe in any email.{" "}
+              By joining, you agree we can contact you by phone or email about Meno-Kit. You can unsubscribe in any email.{" "}
               <Link to="/privacy" className="font-medium text-primary hover:text-primaryDark">Privacy Policy</Link>
             </p>
             {message && (

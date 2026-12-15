@@ -7,6 +7,7 @@ import { BrandLogo } from "@/components/BrandLogo"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { db } from "@/lib/firebase"
+import { isValidEmail, isValidPhone, normalizePhone } from "@/lib/contact"
 import { emailToDocId, loadQuizDraft, saveQuizDraft } from "@/lib/quiz-utils"
 
 const stages = ["Not sure", "Perimenopause", "Menopause", "Postmenopause"]
@@ -22,10 +23,10 @@ const interestOptions = [
   "Just curious for now",
 ]
 
-type StepId = "email" | "stage" | "age" | "symptoms" | "interest"
+type StepId = "contact" | "stage" | "age" | "symptoms" | "interest"
 
 const steps: { id: StepId; title: string; subtitle?: string }[] = [
-  { id: "email", title: "Let's start with your email", subtitle: "We'll save your progress in this browser so you can come back." },
+  { id: "contact", title: "Let's start with your email and phone number", subtitle: "We'll save your progress in this browser so you can come back." },
   { id: "stage", title: "What stage are you in?", subtitle: "Help us understand where you are in your journey." },
   { id: "age", title: "What's your age range?", subtitle: "This helps us personalize recommendations." },
   { id: "symptoms", title: "Which symptoms are you experiencing?", subtitle: "Select all that apply." },
@@ -34,10 +35,14 @@ const steps: { id: StepId; title: string; subtitle?: string }[] = [
 
 export default function QuizPage() {
   const [step, setStep] = useState(() => {
-    const saved = loadQuizDraft()?.currentStep ?? 0
+    const draft = loadQuizDraft()
+    const saved = draft?.currentStep ?? 0
+    const hasContact = isValidEmail(draft?.email ?? "") && isValidPhone(draft?.phone ?? "")
+    if (!hasContact) return 0
     return saved >= 0 && saved < steps.length ? saved : 0
   })
   const [email, setEmail] = useState(() => loadQuizDraft()?.email ?? "")
+  const [phone, setPhone] = useState(() => loadQuizDraft()?.phone ?? "")
   const [stage, setStage] = useState(() => loadQuizDraft()?.stage ?? "")
   const [ageRange, setAgeRange] = useState(() => loadQuizDraft()?.ageRange ?? "")
   const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>(() => loadQuizDraft()?.symptoms ?? [])
@@ -48,14 +53,17 @@ export default function QuizPage() {
 
   const current = steps[step]
   const progress = ((step + 1) / steps.length) * 100
-  const emailValid = useMemo(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()), [email])
+  const emailValid = useMemo(() => isValidEmail(email), [email])
+  const phoneValid = useMemo(() => isValidPhone(phone), [phone])
 
   const saveProgress = async (nextStep: number) => {
-    if (!emailValid) return
+    if (!emailValid || !phoneValid) return
     setSaving(true)
     const normalizedEmail = email.trim().toLowerCase()
+    const normalizedPhone = normalizePhone(phone)
     saveQuizDraft({
       email: normalizedEmail,
+      phone: normalizedPhone,
       stage,
       ageRange,
       symptoms: selectedSymptoms,
@@ -67,7 +75,8 @@ export default function QuizPage() {
       await setDoc(
         doc(db, "quiz_progress", docId),
         {
-          email: email.trim().toLowerCase(),
+          email: normalizedEmail,
+          phone: normalizedPhone,
           stage,
           ageRange,
           symptoms: selectedSymptoms,
@@ -94,7 +103,7 @@ export default function QuizPage() {
 
   const canContinue = () => {
     switch (current.id) {
-      case "email": return emailValid
+      case "contact": return emailValid && phoneValid
       case "stage": return !!stage
       case "age": return !!ageRange
       case "symptoms": return selectedSymptoms.length > 0
@@ -104,12 +113,19 @@ export default function QuizPage() {
   }
 
   const handleSubmit = async () => {
+    if (!emailValid || !phoneValid) {
+      setStep(0)
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      return
+    }
     setLoading(true)
     try {
       const normalizedEmail = email.trim().toLowerCase()
+      const normalizedPhone = normalizePhone(phone)
       const docId = emailToDocId(normalizedEmail)
       await addDoc(collection(db, "quiz_submissions"), {
         email: normalizedEmail,
+        phone: normalizedPhone,
         stage,
         ageRange,
         symptoms: selectedSymptoms,
@@ -119,6 +135,7 @@ export default function QuizPage() {
       })
       await addDoc(collection(db, "waitlist_signups"), {
         email: normalizedEmail,
+        phone: normalizedPhone,
         source: "quiz-completion",
         createdAt: serverTimestamp(),
       })
@@ -126,6 +143,7 @@ export default function QuizPage() {
         doc(db, "quiz_progress", docId),
         {
           email: normalizedEmail,
+          phone: normalizedPhone,
           stage,
           ageRange,
           symptoms: selectedSymptoms,
@@ -140,6 +158,7 @@ export default function QuizPage() {
       )
       saveQuizDraft({
         email: normalizedEmail,
+        phone: normalizedPhone,
         stage,
         ageRange,
         symptoms: selectedSymptoms,
@@ -183,7 +202,7 @@ export default function QuizPage() {
           </div>
           <h1 className="font-display text-3xl font-semibold text-[#27214B]">You are on the list</h1>
           <p className="mt-3 text-textSoft">
-            Thank you for sharing your journey. We will notify you at <strong>{email}</strong> when we launch.
+            Thank you for sharing your journey. We will notify you at <strong>{email}</strong> and <strong>{normalizePhone(phone)}</strong> when we launch.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/shop"><Button>Preview the Kits</Button></Link>
@@ -237,8 +256,32 @@ export default function QuizPage() {
               {current.subtitle && <p className="mt-1 text-sm text-textSoft">{current.subtitle}</p>}
 
               <div className="mt-6 space-y-3">
-                {current.id === "email" && (
-                  <Input type="email" placeholder="you@email.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12" />
+                {current.id === "contact" && (
+                  <div className="space-y-4">
+                    <label className="block text-sm font-medium text-[#27214B]">
+                      Email
+                      <Input
+                        type="email"
+                        placeholder="you@email.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        autoComplete="email"
+                        className="mt-1.5 h-12"
+                      />
+                    </label>
+                    <label className="block text-sm font-medium text-[#27214B]">
+                      Phone number
+                      <Input
+                        type="tel"
+                        placeholder="Phone number"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        autoComplete="tel"
+                        className="mt-1.5 h-12"
+                      />
+                    </label>
+                    <p className="text-xs text-textMuted">Include your area code. We save both so we can follow up.</p>
+                  </div>
                 )}
                 {current.id === "stage" && stages.map((s) => (
                   <button key={s} type="button" onClick={() => setStage(s)} className={`w-full rounded-xl border px-4 py-3 text-left text-sm transition-colors ${stage === s ? "border-primary bg-primaryLight font-medium text-primaryDark" : "border-border hover:border-primary/30"}`}>{s}</button>

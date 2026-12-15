@@ -24,6 +24,45 @@ function startedAtMillis(value: unknown) {
   return value instanceof Timestamp ? value.toMillis() : 0;
 }
 
+function phoneToDocId(phone: string) {
+  return phone.replace(/[^0-9]/g, "");
+}
+
+/** Phone-only signups are queued here so someone can text them by hand. */
+async function queueManualText(phone: string, source: string, signupId: string) {
+  const docId = phoneToDocId(phone);
+  if (!docId) return;
+
+  const ref = getFirestore().collection("manual_signups").doc(docId);
+  const existing = await ref.get();
+  if (existing.exists && existing.data()?.status === "sent") {
+    logger.info("Manual text already sent for this number", { signupId });
+    return;
+  }
+
+  if (existing.exists) {
+    await ref.set(
+      {
+        phone,
+        source,
+        signupId,
+        updatedAt: FieldValue.serverTimestamp(),
+      },
+      { merge: true },
+    );
+    return;
+  }
+
+  await ref.set({
+    phone,
+    source,
+    signupId,
+    status: "pending",
+    createdAt: FieldValue.serverTimestamp(),
+  });
+  logger.info("Queued phone signup for a manual text", { signupId });
+}
+
 /**
  * Sends the waitlist welcome note from hello@meno-kit.com whenever a
  * waitlist_signups document is created. Each address receives the email once.
@@ -49,9 +88,17 @@ export const sendWaitlistWelcome = onDocumentCreated(
 
     const data = snapshot.data();
     const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
+    const phone = typeof data.phone === "string" ? data.phone.trim() : "";
     const source = typeof data.source === "string" ? data.source : "waitlist";
 
     if (!EMAIL_PATTERN.test(email) || email.length > 254) {
+      if (phone) {
+        await queueManualText(phone, source, event.params.signupId);
+        logger.info("Waitlist signup used a phone number, skipping welcome email", {
+          signupId: event.params.signupId,
+        });
+        return;
+      }
       logger.error("Waitlist signup did not include a usable email", {
         signupId: event.params.signupId,
       });

@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils"
 
 type WaitlistPillFormProps = {
   id?: string
-  email: string
-  onEmailChange: (value: string) => void
+  contact: string
+  onContactChange: (value: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   loading?: boolean
   message?: string
@@ -18,8 +18,8 @@ type WaitlistPillFormProps = {
 
 export function WaitlistPillForm({
   id,
-  email,
-  onEmailChange,
+  contact,
+  onContactChange,
   onSubmit,
   loading,
   message,
@@ -31,11 +31,13 @@ export function WaitlistPillForm({
     <form id={id} onSubmit={onSubmit} className={cn("w-full max-w-md", className)}>
       <div className="flex flex-col gap-2 rounded-[1.25rem] border border-border bg-surface p-2 shadow-[0_8px_28px_-14px_rgba(42,34,56,0.18)] sm:flex-row sm:items-center sm:rounded-full sm:p-1.5">
         <input
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => onEmailChange(e.target.value)}
-          autoComplete="email"
+          type="text"
+          inputMode="text"
+          placeholder="Phone number or email"
+          aria-label="Phone number or email"
+          value={contact}
+          onChange={(e) => onContactChange(e.target.value)}
+          autoComplete="off"
           required
           className="min-w-0 flex-1 bg-transparent px-4 py-3 text-base text-text outline-none placeholder:text-textMuted focus-visible:ring-2 focus-visible:ring-primary/40 sm:px-5"
         />
@@ -49,7 +51,7 @@ export function WaitlistPillForm({
         </p>
       )}
       <p className="mt-2 text-center text-xs leading-relaxed text-textSoft">
-        By joining, you agree we can email you about Meno-Kit. You can unsubscribe in any email.{" "}
+        By joining, you agree we can contact you by phone or email about Meno-Kit. You can unsubscribe in any email.{" "}
         <Link to="/privacy" className="font-medium text-primary hover:text-primaryDark">Privacy Policy</Link>
       </p>
     </form>

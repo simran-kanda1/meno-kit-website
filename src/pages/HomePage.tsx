@@ -21,6 +21,7 @@ import { WaitlistPillForm } from "@/components/WaitlistPillForm"
 import { Button } from "@/components/ui/button"
 import { BlogComingSoonCard } from "@/components/BlogComingSoonCard"
 import { blogPosts } from "@/lib/blog-data"
+import { parseWaitlistContact } from "@/lib/contact"
 import { submitWaitlistSignup } from "@/lib/waitlist-signup"
 
 const featuredBlogPost = blogPosts[0]
@@ -77,28 +78,28 @@ const communityStats = [
 ]
 
 export default function HomePage() {
-  const [email, setEmail] = useState("")
+  const [contact, setContact] = useState("")
   const [loading, setLoading] = useState(false)
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
   const [message, setMessage] = useState("")
 
-  const emailValid = useMemo(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()), [email])
+  const parsedContact = useMemo(() => parseWaitlistContact(contact), [contact])
 
   const handleSignup = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!emailValid) {
+    if (!parsedContact) {
       setStatus("error")
-      setMessage("Please enter a valid email address.")
+      setMessage("Please enter a valid phone number or email.")
       return
     }
     setLoading(true)
     setStatus("idle")
     setMessage("")
     try {
-      await submitWaitlistSignup(email, "coming-soon-landing")
+      await submitWaitlistSignup(parsedContact, "coming-soon-landing")
       setStatus("success")
       setMessage("You're in. We'll keep you updated as we launch.")
-      setEmail("")
+      setContact("")
     } catch (error) {
       setStatus("error")
       setMessage("Could not save your signup right now. Please try again.")
@@ -132,8 +133,8 @@ export default function HomePage() {
             <Reveal mode="mount" delay={300}>
               <WaitlistPillForm
                 id="waitlist"
-                email={email}
-                onEmailChange={setEmail}
+                contact={contact}
+                onContactChange={setContact}
                 onSubmit={handleSignup}
                 loading={loading}
                 message={message}
@@ -303,8 +304,8 @@ export default function HomePage() {
               Join the waitlist for early access to the community app and our first quarterly Meno Kits.
             </p>
             <WaitlistPillForm
-              email={email}
-              onEmailChange={setEmail}
+              contact={contact}
+              onContactChange={setContact}
               onSubmit={handleSignup}
               loading={loading}
               message={message}

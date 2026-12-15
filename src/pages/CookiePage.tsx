@@ -22,7 +22,7 @@ export default function CookiePage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">What we use</h2>
             <ul className="list-disc space-y-1 pl-5">
-              <li>Quiz progress and the email you type on the quiz, saved in this browser so you can leave and come back on the same device.</li>
+              <li>Quiz progress and the email and phone number you type on the quiz, saved in this browser so you can leave and come back on the same device.</li>
               <li>A note that you dismissed the cookie notice, so we do not show it again on this browser.</li>
               <li>
                 Google Analytics and Google Tag Manager, which set cookies such as <span className="font-medium">_ga</span> so we can count visits and see which pages are opened. Google can receive your IP address, browser, and the page address. We do not send quiz answers or your email to Google Analytics.

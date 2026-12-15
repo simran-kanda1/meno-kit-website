@@ -7,6 +7,7 @@ export const QUIZ_DRAFT_KEY = "menokit_quiz_draft"
 
 export type QuizDraft = {
   email: string
+  phone: string
   stage: string
   ageRange: string
   symptoms: string[]
@@ -22,6 +23,7 @@ export function loadQuizDraft(): QuizDraft | null {
     if (typeof data.email !== "string") return null
     return {
       email: data.email,
+      phone: typeof data.phone === "string" ? data.phone : "",
       stage: typeof data.stage === "string" ? data.stage : "",
       ageRange: typeof data.ageRange === "string" ? data.ageRange : "",
       symptoms: Array.isArray(data.symptoms) ? data.symptoms.filter((item) => typeof item === "string") : [],

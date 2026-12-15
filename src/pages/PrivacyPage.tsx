@@ -17,10 +17,13 @@ export default function PrivacyPage() {
           </header>
 
           <p>
-            Meno-Kit ("we," "our," or "us") respects your privacy. Meno-Kit is operated by {LEGAL_NAME}, a business in Mississauga, Ontario, Canada. This policy explains how we collect, use, and share information when you use the Meno-Kit website, waitlist, symptom quiz, emails, community app, and, when they launch, quarterly kits (together, the "Service").
+            Meno-Kit ("we," "our," or "us") respects your privacy. Meno-Kit is operated by {LEGAL_NAME}, a business in Canada. This policy explains how we collect, use, and share information when you use the Meno-Kit website, waitlist, symptom quiz, emails, community app, and, when they launch, quarterly kits (together, the "Service").
           </p>
           <p>
-            We handle personal information under Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). We are a community and product business. We are not a hospital, clinic, or health insurer, we are not a health information custodian under Ontario's Personal Health Information Protection Act, and this is not a HIPAA notice. The Service does not diagnose, treat, or replace care from your own clinician. Health-related details you share are also covered by our separate{" "}
+            We handle personal information under Canada's Personal Information Protection and Electronic Documents Act (PIPEDA). Meno-Kit is a community and product business, not a hospital, clinic, insurer, or health information custodian under Ontario's Personal Health Information Protection Act. This is not a HIPAA notice.
+          </p>
+          <p>
+            The Service does not diagnose, treat, or replace care from your clinician. Health details you share are also covered by our{" "}
             <Link to="/health-data" className="text-primary hover:text-primaryDark">Consumer Health Data Notice</Link>.
           </p>
 
@@ -29,25 +32,26 @@ export default function PrivacyPage() {
             <p>
               Yes. If you use the website or the app, we collect personal information. We collect what you give us, plus a small amount of technical information needed to run the Service. We do not use that information to train artificial intelligence models, and the Service does not run an AI feature on your data.
             </p>
-            <h3 className="font-semibold">A. Waitlist and email</h3>
+            <h3 className="font-semibold">A. Waitlist</h3>
             <ul className="list-disc space-y-1 pl-5">
-              <li>Email address</li>
-              <li>Which page or form you used, and when you signed up</li>
-              <li>Messages you send to hello@meno-kit.com, including if you tell us a signup is for a loved one</li>
+              <li>An email address, a phone number, or both. The symptom quiz collects both.</li>
+              <li>The page or form used, and the date and time of signup</li>
+              <li>Messages sent to hello@meno-kit.com, including a note that a signup is for another person</li>
             </ul>
             <p>
-              If you share information about someone else, you are telling us you have their permission to do that.
+              Information about another person is collected only with that person's permission.
             </p>
             <h3 className="font-semibold">B. Symptom quiz</h3>
             <ul className="list-disc space-y-1 pl-5">
               <li>Email address</li>
+              <li>Phone number</li>
               <li>Menopause stage</li>
               <li>Age range</li>
               <li>Symptoms you select</li>
               <li>Whether you are interested in the kits, the app, both, or are just curious</li>
             </ul>
             <p>
-              We save quiz progress in your browser (local storage) and in our database so you can come back and finish. The website quiz asks for an age range. It does not ask for a full date of birth, medical records, or insurance information.
+              The website quiz collects an age range. It does not collect a date of birth, medical records, or insurance information.
             </p>
             <h3 className="font-semibold">C. Community app</h3>
             <p>If you create an app account, we collect:</p>
@@ -79,7 +83,7 @@ export default function PrivacyPage() {
             <ul className="list-disc space-y-1 pl-5">
               <li>Basic logs from our website host, such as browser type and the page requested, used to keep the site running</li>
               <li>Google Analytics records of pages viewed, browser, and approximate location derived from IP, so we can see how the site is used. It does not receive quiz answers or email.</li>
-              <li>The quiz email stored locally in your browser until you clear it</li>
+              <li>The quiz email and phone number stored locally in your browser until you clear them</li>
             </ul>
             <p>
               We do not use advertising pixels, and we do not sell personal information or symptom information to advertisers, social networks, or data brokers. If that ever changes, we will update this policy first and ask where the law requires it.
@@ -89,14 +93,12 @@ export default function PrivacyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">2. How we use information</h2>
             <ul className="list-disc space-y-1 pl-5">
-              <li>Send the welcome email you asked for by joining the waitlist, and follow up about setting up a box</li>
-              <li>Remember your quiz and use your answers to understand what you need</li>
-              <li>Create your account, sign you in, and confirm the account is for an adult</li>
-              <li>Show your posts in the circles you join, using the name setting you choose</li>
-              <li>Save daily check-ins and let you make a symptom summary you can share yourself</li>
-              <li>If you later buy a kit, use your symptom profile to help choose what goes in it</li>
-              <li>Run community features, notifications you opt into, and moderation</li>
-              <li>Protect the Service, prevent abuse, and meet legal duties</li>
+              <li>Waitlist contact by email or phone</li>
+              <li>Quiz responses and kit personalization</li>
+              <li>Account creation, sign-in, and age confirmation</li>
+              <li>Community posts, check-ins, and symptom summaries</li>
+              <li>Optional notifications and moderation</li>
+              <li>Security, abuse prevention, and legal compliance</li>
             </ul>
             <p>
               We do not use your symptoms, stage, date of birth, check-ins, or quiz answers to target ads on other websites or apps.
@@ -164,7 +166,7 @@ export default function PrivacyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#27214B]">7. Email</h2>
             <p>
-              Joining the waitlist is your consent for us to email you, including under Canada's Anti-Spam Legislation. Each commercial email identifies {LEGAL_NAME}, includes our mailing address, and includes an unsubscribe link. The first message confirms you are on the list and tells you how we will follow up. You can also reply or email {BRAND_EMAIL}. We honor unsubscribe requests within 10 business days. We will not send you unrelated marketing without a way to opt out.
+              Joining the waitlist with an email address is your consent for us to email you, including under Canada's Anti-Spam Legislation. Giving us a phone number is your consent for us to contact you at that number about Meno-Kit. Each commercial email identifies {LEGAL_NAME}, includes our mailing address, and includes an unsubscribe link. The first message confirms you are on the list and tells you how we will follow up. You can also reply or email {BRAND_EMAIL}. We honor unsubscribe requests within 10 business days. We will not send you unrelated marketing without a way to opt out.
             </p>
           </section>
 

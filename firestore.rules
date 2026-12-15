@@ -23,10 +23,26 @@ service cloud.firestore {
         && email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
     }
 
+    function isBlank(value) {
+      return value is string && value.size() == 0;
+    }
+
+    function isValidPhone(phone) {
+      return phone is string
+        && phone.size() >= 10
+        && phone.size() <= 16
+        && phone.matches('^\\+?[0-9]{10,15}$');
+    }
+
     function isValidWaitlistSignup() {
       let data = request.resource.data;
-      return data.keys().hasOnly(['email', 'source', 'createdAt'])
-        && isValidEmail(data.email)
+      return data.keys().hasOnly(['email', 'phone', 'source', 'createdAt'])
+        && data.email is string
+        && data.phone is string
+        && (
+          (isValidEmail(data.email) && (isBlank(data.phone) || isValidPhone(data.phone)))
+          || (isValidPhone(data.phone) && isBlank(data.email))
+        )
         && data.source is string
         && data.source.size() > 0
         && data.source.size() <= 120
@@ -36,9 +52,10 @@ service cloud.firestore {
     function isValidQuizSubmission() {
       let data = request.resource.data;
       return data.keys().hasOnly([
-          'email', 'stage', 'ageRange', 'symptoms', 'interest', 'source', 'createdAt',
+          'email', 'phone', 'stage', 'ageRange', 'symptoms', 'interest', 'source', 'createdAt',
         ])
         && isValidEmail(data.email)
+        && isValidPhone(data.phone)
         && data.stage is string
         && data.stage.size() <= 80
         && data.ageRange is string
@@ -56,10 +73,11 @@ service cloud.firestore {
     function isValidQuizProgress() {
       let data = request.resource.data;
       return data.keys().hasOnly([
-          'email', 'stage', 'ageRange', 'symptoms', 'interest',
+          'email', 'phone', 'stage', 'ageRange', 'symptoms', 'interest',
           'currentStep', 'progress', 'isComplete', 'lastUpdated', 'completedAt',
         ])
         && isValidEmail(data.email)
+        && isValidPhone(data.phone)
         && (!('stage' in data) || (data.stage is string && data.stage.size() <= 80))
         && (!('ageRange' in data) || (data.ageRange is string && data.ageRange.size() <= 40))
         && (!('symptoms' in data) || (data.symptoms is list && data.symptoms.size() <= 20))
@@ -244,6 +262,15 @@ service cloud.firestore {
 
     match /waitlist_welcome_emails/{docId} {
       allow read, write: if false;
+    }
+
+    // Phone-only waitlist signups, written by the Cloud Function.
+    // Mark status "sent" in the Firebase console after you text them.
+    match /manual_signups/{signupId} {
+      allow read: if isAdmin();
+      allow update: if isAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'textedAt']);
+      allow create, delete: if false;
     }
   }
 }
